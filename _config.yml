@@ -1,0 +1,14 @@
+title: 万世ノ鳥：宵渡
+description: 境界を宿し、異なる理が、ひとつの生命となる。
+lang: ja
+
+remote_theme: pages-themes/slate@v0.2.0
+plugins:
+  - jekyll-remote-theme
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: default

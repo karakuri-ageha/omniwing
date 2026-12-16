@@ -1,0 +1,50 @@
+<!-- start custom head snippets -->
+{% include head-custom-google-analytics.html %}
+
+<style>
+  /* ページ全体の横幅を広げる */
+  #main_content_wrap .inner,
+  #header_wrap .inner,
+  #footer_wrap .inner {
+    max-width: 1200px;
+  }
+</style>
+
+<script type="module">
+  const blocks = Array.from(document.querySelectorAll('#main_content pre')).filter(pre =>
+    pre.matches('.mermaid, .language-mermaid') ||
+    pre.querySelector('code.language-mermaid, code.mermaid') ||
+    pre.closest('.language-mermaid')
+  );
+
+  if (blocks.length) {
+    try {
+      const { default: mermaid } = await import('https://cdn.jsdelivr.net/npm/mermaid@12.4.1/dist/mermaid.esm.min.mjs');
+      mermaid.initialize({
+        startOnLoad: false,
+        securityLevel: 'strict',
+        theme: 'default',
+        flowchart: { useMaxWidth: false },
+        sequence: { useMaxWidth: false }
+      });
+      if (document.fonts) await document.fonts.ready;
+      for (const [index, pre] of blocks.entries()) {
+        const source = (pre.querySelector('code') || pre).textContent;
+        const wrapper = pre.closest('div.highlighter-rouge') || pre;
+        const figure = document.createElement('figure');
+        figure.className = 'mermaid-diagram';
+        figure.setAttribute('aria-label', '図解 ' + (index + 1));
+        try {
+          const { svg } = await mermaid.render('yoiwatari-diagram-' + index, source);
+          figure.innerHTML = svg;
+          wrapper.replaceWith(figure);
+        } catch (error) {
+          console.warn('Mermaid: diagram rendering failed; original source retained.', error);
+        }
+      }
+    } catch (error) {
+      console.warn('Mermaid: library unavailable; original sources retained.', error);
+    }
+  }
+</script>
+<!-- end custom head snippets -->

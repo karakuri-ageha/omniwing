@@ -1,0 +1,44 @@
+---
+---
+
+@import "jekyll-theme-slate";
+
+.site-title-link { text-decoration: none; color: inherit; }
+.series-nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin-top: 1.5rem; }
+.series-nav a { color: #fff; text-decoration: underline; }
+/* Keep scrolling for wide tables, but draw borders only around actual cells. */
+#main_content table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 0;
+}
+#main_content th,
+#main_content td {
+  border: 1px solid #373737;
+  overflow-wrap: anywhere;
+}
+
+/* 図版を表示領域内に収める。 */
+#main_content img {
+  max-width: 100%;
+  height: auto;
+  box-sizing: border-box;
+}
+
+#main_content .mermaid-diagram {
+  margin: 1.5rem 0;
+  padding: 0.75rem;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+#main_content .mermaid-diagram svg {
+  display: block;
+  max-width: none !important;
+  height: auto;
+  margin: 0 auto;
+}
