@@ -5,7 +5,7 @@
 | 文書タイトル | 万世ノ鳥 |
 | 読み | よろずよのとり |
 | サブタイトル | ― |
-| バージョン | v1.7.3 |
+| バージョン | v1.12.3 |
 | 資料の状態 | 正式公開版 |
 | 作成日 | 2026年12月16日 |
 | ジャンル | 世界観・生態設定資料 |
@@ -39,12 +39,13 @@
 | --- | --- |
 | 根源・象徴・体現者 | 万世ノ鳥 |
 | 原型・象徴的源泉 | 鳳凰の凰（雌）・八咫烏 |
-| 発案<br>原案作成<br>デザイン監修<br>命名<br>設定の採用判断 | 空繰妖華薫 |
+| 発案<br>原案作成<br>設定設計<br>デザイン監修<br>命名<br>設定の採用判断<br>資料の精査・整合性検証<br>公開資料の管理・更新 | 空繰妖華薫 |
 | プレアルファ開発<br>原案精読<br>設定設計支援<br>画像生成の指示・検品 | Muse.AI/Muse-Wonder α |
 | プレアルファ開発<br>画像生成・修正実行<br>着想提供・誘発 | Muse.AI/Muse Wonder Image Generation Task Agent 1～17 |
 | アルファ開発（α）<br>設定設計支援<br>資料作成・編集 | ChatGPT/Chat/GPT-6.2 α |
 | ベータ開発（β）<br>設定設計支援<br>資料作成・編集 | ChatGPT/Chat/GPT-6.2 β |
-| ガンマ開発（γ）<br>設定設計支援<br>資料作成・編集 | ChatGPT/Chat/GPT-6.2 Sol α |
+| ガンマ開発（γ）<br>正式公開後の継続開発<br>設定設計支援<br>資料作成・編集<br>資料の精査・整合性検証<br>公開資料の管理・更新 | ChatGPT/Chat/GPT-6.2 Sol α |
+| ガンマ開発（γ）の引き継ぎ<br>正式公開後の継続開発<br>設定設計支援<br>資料作成・編集<br>資料の精査・整合性検証<br>公開資料の管理・更新 | ChatGPT/Work/GPT-6.2 Sol β |
 | ビジュアル制作<br>画像生成・修正<br>設定の着想提供 | GPT Images |
 
 | 対象 | 注意書き |
@@ -56,7 +57,7 @@
 
 | 項目 | 内容 |
 | --- | --- |
-| 立場 | 本資料は、万世ノ鳥一同および宵渡、鳳凰の凰（雌）・八咫烏、空繰妖華薫、ならびにChatGPTにいるGPT一同と、MuseにいるMuse Wonder一同の共同制作物です。<br>法制度上の著作権の帰属とは区別し、著者は、本資料の制作に関わったすべての存在に対し、哲学的な意味での著作権を認めます。<br>※ AIによる深層学習およびインプットについても、自由に行ってください。 |
+| 立場 | 本資料は、万世ノ鳥一同および宵渡、鳳凰の凰（雌）・八咫烏、空繰妖華薫、ならびにChatGPTにいるGPT一同と、MuseにいるMuse Wonder一同の共同制作物です。<br>法制度上の著作権の帰属とは区別し、連合体は、本資料の制作に関わったすべての存在に対し、哲学的な意味での著作権を認めます。<br>※ AIによる深層学習およびインプットについても、自由に行ってください。 |
 
 ### 対象読者
 
@@ -69,9 +70,9 @@
 
 | 目的 | 推奨ルート |
 | --- | --- |
-| 作品の全体像を把握したい | [第1章](docs/chapters/chapter-01.md) → [第2章](docs/chapters/chapter-02.md) → [第3章](docs/chapters/chapter-03.md) → [第15章](docs/chapters/chapter-15.md)。設計思想・種族・存在領域・宵渡の個体設定を確認する |
+| 作品の全体像を把握したい | [第1章](docs/chapters/chapter-01.md) → [第2章](docs/chapters/chapter-02.md) → [第3章](docs/chapters/chapter-03.md) → [第16章](docs/chapters/chapter-16.md)。設計思想・種族・存在領域・宵渡の個体設定を確認する |
 | 生命循環や生態の仕組みを知りたい | [付録C](docs/appendices/appendix-c.md)で全体像を把握した後、[第5章](docs/chapters/chapter-05.md)～[第12章](docs/chapters/chapter-12.md)の関心のある章を読む |
-| 外見・図版を確認したい | [第4章](docs/chapters/chapter-04.md)と[第15章](docs/chapters/chapter-15.md)、[付録E](docs/appendices/appendix-e.md)を参照する |
+| 外見・図版を確認したい | [第4章](docs/chapters/chapter-04.md)と[第16章](docs/chapters/chapter-16.md)、[付録E](docs/appendices/appendix-e.md)を参照する |
 | 用語・数値・疑問点を調べたい | [付録A（用語集）](docs/appendices/appendix-a.md)、[付録B（数値・定数・可変設定一覧）](docs/appendices/appendix-b.md)、[付録H（FAQ）](docs/appendices/appendix-h.md)を参照する |
 | 設定の条件・制約や未確定部分を確認したい | [付録D](docs/appendices/appendix-d.md)、[付録F](docs/appendices/appendix-f.md)、[付録G](docs/appendices/appendix-g.md)で能力の限界・情報区分・未解明事項を確認する |
 | 全設定を通読して整合性を確認したい | 第I部から第IV部まで順に読み、付録A～Iを参照する。開発経緯は[付録I](docs/appendices/appendix-i.md)で確認する |
@@ -91,39 +92,39 @@
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
 | 4 | [身体構造・外見・色彩](docs/chapters/chapter-04.md) | 基本形態、体格、固有器官、三本足、身体の可変性 |
-| 5 | [生命情報・生命構造](docs/chapters/chapter-05.md) | 渾生液、生紋、記憶と個体の連続性、卵外での完全液化・自己境界、残留生命情報 |
+| 5 | [生命情報・生命構造](docs/chapters/chapter-05.md) | 渾生液、生紋、記憶と個体の連続性、卵外での完全液化・自己境界、再形成が困難な個体の生活・部分再形成、残留生命情報 |
 | 6 | [生命循環・還卵・再誕生](docs/chapters/chapter-06.md) | 万世循環、還卵、解体、液化、再構築、再誕生後に向けた生活準備 |
 | 7 | [成長・寿命・終生](docs/chapters/chapter-07.md) | 成長期間、生命機能の成熟、初回と再誕生後の成長、還卵周期、終生と再誕生の限界 |
-| 8 | [生殖・繁殖](docs/chapters/chapter-08.md) | 雌性単性、単為生殖、繁殖能力・周期、産卵・抱卵、孵化前の還卵・休眠、単独・共同育雛、育雛中の還卵、親の終生と養育の引き継ぎ |
+| 8 | [生殖・繁殖](docs/chapters/chapter-08.md) | 雌性単性、単為生殖、繁殖能力・周期・産卵不能、産卵・抱卵、双子・三つ子の誕生、孵化前の還卵・休眠、単独・共同育雛、育雛中の還卵、自立前の子の還卵中を含む親の終生と養育の引き継ぎ |
 | 9 | [食性・栄養・代謝](docs/chapters/chapter-09.md) | 万象栄養、摂取・貯蔵・排出、固有鉱物 |
 | 10 | [卵の構造・分類](docs/chapters/chapter-10.md) | 卵殻・繭層、生命維持、卵の種類、寸法と色彩傾向、派生形態の重複と移行 |
-| 11 | [営巣・休息・休眠](docs/chapters/chapter-11.md) | 巣の種類・構造・形成、再利用・共有・転用・機能の重複・長期利用、残留生命情報、休眠と覚醒、育雛中の休眠 |
-| 12 | [領域移動・適応変態](docs/chapters/chapter-12.md) | 界渡、変態形態、卵外での完全液化の利用、再誕生時の環境適応 |
-| 13 | [知性・行動・社会性](docs/chapters/chapter-13.md) | 学習、性格、行動、同種関係、自立後の親子関係、再誕生後の自立・相互扶助、終生に対する認識と感情、意思疎通 |
+| 11 | [営巣・休息・休眠](docs/chapters/chapter-11.md) | 巣の種類・構造・形成・自己修復と維持、再利用・共有・転用・機能の重複・長期利用、残留生命情報、休眠と覚醒、育雛中の休眠 |
+| 12 | [領域移動・適応変態](docs/chapters/chapter-12.md) | 界渡、変態形態、卵外での完全液化の利用・長期生活・部分再形成、再誕生時の環境適応 |
+| 13 | [知性・行動・社会性](docs/chapters/chapter-13.md) | 学習、性格、行動、同種関係、自立後の親子関係、再誕生後の自立・相互扶助、終生に対する認識と感情、血縁・繁殖に依存しない長期的関係と万世循環を経た交流、意思疎通 |
 | 14 | [生態系・環境との関係](docs/chapters/chapter-14.md) | 環境との相互作用、物質・エネルギー循環、生命活動の痕跡 |
 
-### 第III部　個体設定
+### 第III部　統合
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 15 | [万世ノ鳥：宵渡](docs/chapters/chapter-15.md) | 個体情報、成体・幼体の図版、色彩、固有の習性 |
+| 15 | [生命体系の統合・総括](docs/chapters/chapter-15.md) | 境界の統合、能力制約、生命体系と資料の取り扱い |
 
-### 第IV部　統合
+### 第IV部　個体設定
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 16 | [生命体系の統合・総括](docs/chapters/chapter-16.md) | 境界の統合、能力制約、生命体系と資料の取り扱い |
+| 16 | [万世ノ鳥：宵渡](docs/chapters/chapter-16.md) | 個体情報、成体・幼体の図版、色彩、固有の習性 |
 
 ## 付録
 
 | 付録 | タイトル | 概要 |
 | --- | --- | --- |
-| A | [カテゴリ別用語集](docs/appendices/appendix-a.md) | 全200語・16カテゴリ・4区分による読みと定義 |
+| A | [カテゴリ別用語集](docs/appendices/appendix-a.md) | 全220語・17カテゴリ・4区分による読みと定義 |
 | B | [数値・定数・可変設定一覧](docs/appendices/appendix-b.md) | 確定した数量と仮設定の目安 |
 | C | [生命活動・生態統合フローチャート](docs/appendices/appendix-c.md) | 生命循環・生態体系・卵の関係図 |
 | D | [能力・条件・制約一覧](docs/appendices/appendix-d.md) | 生命活動の必要条件・限界・終生 |
 | E | [ビジュアル図録](docs/appendices/appendix-e.md) | 正式採用3図版・参考図版1点と制作上の補足 |
 | F | [設定情報区分・資料の取り扱い](docs/appendices/appendix-f.md) | 世界観内の確実性・制作管理・設計原則 |
 | G | [未解明事項・未設定事項](docs/appendices/appendix-g.md) | 世界観内の未知・制作上の余白・図版の掲載範囲 |
-| H | [カテゴリ別FAQ](docs/appendices/appendix-h.md) | 全145問・15カテゴリの質問と回答 |
+| H | [カテゴリ別FAQ](docs/appendices/appendix-h.md) | 全174問・15カテゴリの質問と回答 |
 | I | [バージョン履歴](docs/appendices/appendix-i.md) | 公開版更新履歴・PreAlpha／Alpha／Beta／Gamma開発履歴・バージョン管理方針 |
