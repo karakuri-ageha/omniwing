@@ -78,19 +78,19 @@
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 16 | [万世ノ鳥：宵渡](docs/individuals/01-yoiwatari.md) | 個体情報、成体・幼体の図版、色彩、固有の習性 |
-| 17 | [万世ノ鳥：宵凪](docs/individuals/02-yoinagi.md) | 個体情報、成体・幼体の図版、色彩、固有の習性 |
+| 16 | [万世ノ鳥：宵渡](docs/individuals/01-yoiwatari.md) | 個体情報、成体・幼体の図版、色彩、固有の習性、生息環境 |
+| 17 | [万世ノ鳥：宵凪](docs/individuals/02-yoinagi.md) | 個体情報、成体・幼体の図版、色彩、固有の習性、生息環境 |
 
 ## 付録
 
 | 付録 | タイトル | 概要 |
 | --- | --- | --- |
-| A | [カテゴリ別用語集](docs/appendices/appendix-a/README.md) | 全221語・17カテゴリ・4区分による読みと定義 |
+| A | [カテゴリ別用語集](docs/appendices/appendix-a/README.md) | 全222語・17カテゴリ・4区分による読みと定義 |
 | B | [数値・定数・可変設定一覧](docs/appendices/appendix-b.md) | 確定した数量と仮設定の目安 |
 | C | [生命活動・生態統合フローチャート](docs/appendices/appendix-c.md) | 生命循環・生態体系・卵の関係図 |
 | D | [能力・条件・制約一覧](docs/appendices/appendix-d.md) | 生命活動の必要条件・限界・終生 |
 | E | [ビジュアル図録](docs/appendices/appendix-e/README.md) | 宵渡・宵凪の正式採用計6図版・参考1点、図版の補足 |
 | F | [設定情報区分・資料の取り扱い](docs/appendices/appendix-f.md) | 世界観内の確実性・制作管理・設計原則 |
 | G | [未解明事項・未設定事項](docs/appendices/appendix-g/README.md) | 世界観内の未知・制作上の余白・図版の掲載範囲 |
-| H | [カテゴリ別FAQ](docs/appendices/appendix-h/README.md) | 全185問・16カテゴリの質問と回答 |
+| H | [カテゴリ別FAQ](docs/appendices/appendix-h/README.md) | 全191問・16カテゴリの質問と回答 |
 | I | [バージョン履歴](docs/appendices/appendix-i/README.md) | バージョン管理方針・公開版更新履歴・PreAlpha／Alpha／Beta／Gamma開発履歴 |

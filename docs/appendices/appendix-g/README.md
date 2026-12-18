@@ -4,7 +4,7 @@
 
 ### G.1 世界観内の未解明事項
 
-[G.1 世界観内の未解明事項](01-unresolved-matters.md)（12項目）
+[G.1 世界観内の未解明事項](01-unresolved-matters.md)（14項目）
 
 ### G.2 制作上の未設定・未確定事項
 
@@ -17,8 +17,8 @@
 | [G.2.3 生殖・育雛・自立](02-production-settings/03-reproduction-and-rearing.md) | 6 |
 | [G.2.4 営巣・休眠](02-production-settings/04-nesting-and-dormancy.md) | 4 |
 | [G.2.5 社会性・終生・生態系](02-production-settings/05-sociality-and-ecosystem.md) | 3 |
-| [G.2.6 個体設定](02-production-settings/06-individuals.md) | 6 |
-| 合計 | 33 |
+| [G.2.6 個体設定](02-production-settings/06-individuals.md) | 9 |
+| 合計 | 36 |
 
 ### G.3 図版の掲載範囲
 
