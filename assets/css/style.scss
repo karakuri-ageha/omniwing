@@ -42,3 +42,617 @@
   height: auto;
   margin: 0 auto;
 }
+
+/* 共通ドキュメントレイアウト：既存の本文・表・図版の表示を維持する。 */
+:root {
+  --docs-ink: #253447;
+  --docs-muted: #536477;
+  --docs-accent: #245f85;
+  --docs-header: #263447;
+  --docs-rule: #d8e0e7;
+  --docs-rail: #f3f6f8;
+  --docs-paper: #fff;
+  --docs-selected: #dcebf5;
+  --docs-sidebar-width: 350px;
+  --docs-toc-width: clamp(190px, 16vw, 220px);
+  --docs-gutter: clamp(16px, 1.25vw, 32px);
+}
+
+body {
+  color: var(--docs-ink);
+  background: var(--docs-header);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  line-height: 1.75;
+}
+
+#header_wrap, #footer_wrap {
+  background: var(--docs-header);
+}
+#main_content_wrap {
+  background: var(--docs-paper);
+  border-top: 0;
+  border-bottom: 1px solid var(--docs-rule);
+}
+
+.docs-header, .docs-footer {
+  max-width: none;
+  margin: 0 auto;
+  box-sizing: border-box;
+  padding: 1rem 2rem;
+}
+
+/* 左右を等幅の列にし、作品名を検索欄や案内リンクの幅にかかわらず中央に置く。 */
+.docs-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(0, 1fr);
+  grid-template-areas: "search brand nav";
+  align-items: center;
+  gap: .75rem clamp(.75rem, 2vw, 2rem);
+}
+.docs-brand {
+  grid-area: brand;
+  justify-self: center;
+  min-width: 0;
+  max-width: 28rem;
+  text-align: center;
+}
+#project_title {
+  color: #fff;
+  font-family: inherit;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0;
+  letter-spacing: .04em;
+  text-shadow: none;
+}
+#project_tagline {
+  color: #dbe5f0;
+  font-family: inherit;
+  font-size: .86rem;
+  line-height: 1.6;
+  font-weight: 400;
+  margin: .3rem 0 0;
+  text-shadow: none;
+}
+.series-nav {
+  grid-area: nav;
+  justify-self: end;
+  justify-content: flex-end;
+  min-width: 0;
+  margin: 0;
+  gap: .4rem 1.25rem;
+  font-size: .9rem;
+}
+.series-nav a { color: #f1f5fa; text-decoration: none; }
+.series-nav a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.site-title-link:hover { text-decoration: none; }
+
+.docs-shell {
+  display: grid;
+  grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr);
+  align-items: start;
+  max-width: none;
+  margin: 0 auto;
+  min-height: 65vh;
+  background: linear-gradient(to right, var(--docs-rail) 0 calc(var(--docs-sidebar-width) - 1px), var(--docs-rule) calc(var(--docs-sidebar-width) - 1px) var(--docs-sidebar-width), var(--docs-paper) var(--docs-sidebar-width));
+  box-sizing: border-box;
+}
+.docs-sidebar {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  background: var(--docs-rail);
+  border-right: 1px solid var(--docs-rule);
+  padding: 1.1rem .8rem 1.5rem;
+  box-sizing: border-box;
+  font-size: .84rem;
+  line-height: 1.5;
+}
+.docs-sidebar-heading {
+  font-weight: 600;
+  color: var(--docs-muted);
+  margin: 0;
+  padding: .2rem .65rem .8rem;
+}
+.docs-sidebar-toggle {
+  display: none;
+}
+.docs-nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.docs-nav-list .docs-nav-list {
+  margin: .12rem 0 .35rem .6rem;
+  padding-left: .48rem;
+  border-left: 1px solid var(--docs-rule);
+}
+.docs-nav-list li {
+  list-style: none;
+  padding: 0;
+  margin: .12rem 0;
+}
+.docs-nav-group > summary {
+  color: var(--docs-ink);
+  font-weight: 600;
+  padding: .5rem .55rem;
+  border-radius: .3rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.docs-nav-group > summary::marker {
+  color: var(--docs-muted);
+}
+.docs-nav-list .docs-nav-list .docs-nav-group > summary {
+  font-weight: 500;
+}
+.docs-nav-link {
+  display: block;
+  color: var(--docs-ink);
+  font-weight: 400;
+  text-decoration: none;
+  border-left: .2rem solid transparent;
+  border-radius: .3rem;
+  padding: .45rem .55rem .45rem .4rem;
+  overflow-wrap: anywhere;
+}
+.docs-nav-link:hover, .docs-nav-group > summary:hover {
+  background: #e5edf3;
+  color: var(--docs-accent);
+  text-decoration: none;
+}
+.docs-nav-link[aria-current="page"] {
+  background: var(--docs-selected);
+  color: var(--docs-accent);
+  border-left-color: var(--docs-accent);
+  font-weight: 600;
+}
+.docs-content {
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.75rem) 2.5rem;
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+#main_content {
+  padding-top: 1.75rem;
+}
+#main_content h1, #main_content h2, #main_content h3,
+#main_content h4, #main_content h5, #main_content h6 {
+  font-family: inherit;
+  color: var(--docs-ink);
+  letter-spacing: normal;
+  line-height: 1.45;
+}
+#main_content h2 {
+  font-size: clamp(1.35rem, 2.1vw, 1.65rem);
+  background: none;
+  border-bottom: 1px solid var(--docs-rule);
+  padding-bottom: .35rem;
+  margin-top: 1.45rem;
+}
+#main_content > h2:first-child, #main_content > h1:first-child { margin-top: 0; }
+#main_content h3 { font-size: 1.25rem; }
+#main_content h4 { font-size: 1.08rem; }
+#main_content a { color: var(--docs-accent); text-decoration: underline; text-underline-offset: .15em; }
+#main_content pre, #main_content .highlighter-rouge { max-width: 100%; min-width: 0; box-sizing: border-box; }
+#main_content pre { overflow-x: auto; }
+#main_content img { margin: .6rem 0; }
+#main_content th, #main_content td { border-color: #c0cbd6; }
+#main_content th { background: #eaf0f5; color: var(--docs-ink); }
+
+.docs-footer {
+  color: #dce5ee;
+  font-size: .85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+}
+.docs-footer p { color: inherit; margin: .25rem 0; }
+.docs-footer a { color: #eef4fa; }
+
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 3px;
+}
+#header_wrap a:focus-visible, #footer_wrap a:focus-visible { outline-color: #dbeafe; }
+.docs-skip-link {
+  position: absolute;
+  left: 1rem;
+  top: .5rem;
+  z-index: 10;
+  transform: translateY(-200%);
+  padding: .6rem .9rem;
+  background: var(--docs-paper);
+  color: var(--docs-accent);
+}
+.docs-skip-link:focus { transform: translateY(0); }
+
+/* 広い画面では両側の目次を外側に寄せ、ヘッダーも同じ基準に揃える。 */
+@media (min-width: 1200px) {
+  .docs-shell { margin-inline: var(--docs-gutter); }
+  .docs-header, .docs-footer { padding-inline: calc(var(--docs-gutter) + .8rem); }
+}
+
+/* 資料全体の目次のみ：3列の章・付録テーブルに幅を確保する。 */
+#main_content.docs-home table tr > :first-child:nth-last-child(3) {
+  min-width: 3.25rem;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+#main_content.docs-home table tr > :nth-child(2):nth-last-child(2) {
+  min-width: 10.5em;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+#main_content.docs-home table tr > :last-child:nth-child(3) {
+  min-width: 12em;
+}
+
+/* タブレット・スマートフォンでは native details で目次を開閉する。 */
+@media (max-width: 899px) {
+  .docs-shell { display: block; min-height: 0; background: var(--docs-paper); }
+  .docs-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+    border-right: 0;
+    border-bottom: 1px solid var(--docs-rule);
+    padding: .3rem 1rem;
+  }
+  .docs-sidebar-heading { display: none; }
+  .docs-sidebar-toggle {
+    display: list-item;
+    font-weight: 600;
+    color: var(--docs-ink);
+    padding: .65rem .2rem;
+    cursor: pointer;
+  }
+  #document-navigation { padding-bottom: .75rem; }
+  .docs-nav-link, .docs-nav-group > summary {
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+  .docs-header, .docs-footer { padding: .8rem 1.25rem; }
+  .docs-header {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "brand" "search" "nav";
+    gap: .65rem;
+  }
+  .series-nav { justify-self: center; justify-content: center; }
+  .docs-content { padding: 1.25rem; }
+  #main_content { padding-top: 1.25rem; }
+}
+@media (max-width: 479px) {
+  .docs-header, .docs-footer { padding: .75rem 1rem; }
+  .docs-content { padding: 1rem; }
+  #main_content { padding-top: 1rem; }
+}
+
+/* ページ内目次：既存見出しを利用し、広い画面では右側に常駐する。 */
+.docs-page-toc[hidden] { display: none !important; }
+.docs-page-toc {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  border-left: 1px solid var(--docs-rule);
+  padding: 1.25rem .75rem 1.5rem;
+  box-sizing: border-box;
+  background: var(--docs-paper);
+  font-size: .8rem;
+  line-height: 1.55;
+}
+.docs-page-toc-heading {
+  margin: 0 0 .6rem;
+  padding: .1rem .35rem;
+  font-weight: 600;
+  color: var(--docs-muted);
+}
+.docs-page-toc .docs-page-toc-toggle { display: none; }
+.docs-page-toc-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.docs-page-toc-list .docs-page-toc-list {
+  padding-left: .65rem;
+  margin: 0;
+}
+.docs-page-toc-list li {
+  padding: 0;
+  margin: .12rem 0;
+  list-style: none;
+}
+.docs-page-toc-link, #main_content .docs-page-toc-link {
+  display: block;
+  color: var(--docs-muted);
+  text-decoration: none;
+  padding: .35rem .45rem;
+  border-left: 2px solid var(--docs-rule);
+  border-radius: 0 .25rem .25rem 0;
+  font-size: inherit;
+  overflow-wrap: anywhere;
+}
+.docs-page-toc-link:hover, #main_content .docs-page-toc-link:hover {
+  color: var(--docs-accent);
+  background: #e5edf3;
+}
+.docs-page-toc-link[aria-current="location"],
+#main_content .docs-page-toc-link[aria-current="location"] {
+  background: var(--docs-selected);
+  border-left-color: var(--docs-accent);
+  color: var(--docs-accent);
+  font-weight: 600;
+}
+#main_content h2[id], #main_content h3[id], #main_content h4[id] {
+  scroll-margin-top: 1rem;
+}
+#main_content > .docs-page-toc-panel {
+  background: var(--docs-rail);
+  border: 1px solid var(--docs-rule);
+  border-radius: .4rem;
+  margin: 0 0 1.25rem;
+  padding: .2rem .75rem;
+  font-size: .88rem;
+}
+#main_content .docs-page-toc-toggle {
+  font-weight: 600;
+  color: var(--docs-ink);
+  cursor: pointer;
+  padding: .6rem .15rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+#main_content .docs-page-toc-panel nav {
+  padding: .15rem 0 .7rem;
+}
+#main_content .docs-page-toc-panel .docs-page-toc-link {
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: .6rem .5rem;
+}
+@media (min-width: 1100px) {
+  .docs-shell.has-page-toc {
+    grid-template-columns: var(--docs-sidebar-width) minmax(0, 1fr) var(--docs-toc-width);
+  }
+}
+
+/* サイト内検索：ヘッダー内の入力と、通常リンクによる検索結果。 */
+.docs-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+.docs-search[hidden], .docs-search [hidden] { display: none !important; }
+.docs-search {
+  grid-area: search;
+  justify-self: start;
+  width: 100%;
+  max-width: 420px;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  font-size: .9rem;
+  z-index: 20;
+}
+.docs-search-field {
+  display: flex;
+  gap: .4rem;
+  align-items: stretch;
+}
+.docs-search-field input,
+.docs-search button {
+  font: inherit;
+  box-sizing: border-box;
+  border: 1px solid #b5c3d0;
+  min-height: 44px;
+  border-radius: .35rem;
+}
+.docs-search-field input {
+  background: var(--docs-paper);
+  color: var(--docs-ink);
+  padding: .55rem .75rem;
+  width: 0;
+  flex: 1;
+  font-size: 1rem;
+}
+.docs-search button {
+  background: #edf3f7;
+  color: var(--docs-ink);
+  padding: .45rem .8rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.docs-search button:hover { background: #dcebf5; }
+.docs-search input:focus-visible, .docs-search button:focus-visible {
+  outline: 2px solid #9ec9ed;
+  outline-offset: 2px;
+}
+.docs-search-results {
+  position: absolute;
+  top: calc(100% + .5rem);
+  left: 0;
+  width: 100%;
+  min-width: 100%;
+  max-height: min(65vh, 32rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  box-sizing: border-box;
+  padding: .65rem .8rem;
+  border: 1px solid var(--docs-rule);
+  border-radius: .5rem;
+  background: var(--docs-paper);
+  color: var(--docs-ink);
+  box-shadow: 0 8px 24px rgba(28, 45, 61, .2);
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.docs-search-result-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .7rem;
+  padding-bottom: .4rem;
+  border-bottom: 1px solid var(--docs-rule);
+}
+.docs-search-result-header p {
+  color: var(--docs-muted);
+  margin: 0;
+  font-size: .85rem;
+}
+.docs-search-result-header button { min-height: 36px; font-size: .8rem; }
+#document-search-list { list-style: none; margin: 0; padding: 0; }
+#document-search-list li { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--docs-rule); }
+#document-search-list a {
+  display: block;
+  color: var(--docs-ink);
+  text-decoration: none;
+  padding: .65rem .45rem;
+  border-radius: .25rem;
+  min-height: 44px;
+  box-sizing: border-box;
+}
+#document-search-list a:hover, #document-search-list a:focus-visible { background: var(--docs-rail); }
+#header_wrap #document-search-list a:focus-visible { outline-color: var(--docs-accent); outline-offset: -2px; }
+.docs-search-result-title, .docs-search-result-section, .docs-search-result-excerpt { display: block; }
+.docs-search-result-title { color: var(--docs-accent); font-weight: 600; }
+.docs-search-result-section { font-size: .86rem; font-weight: 600; }
+.docs-search-result-excerpt { font-size: .82rem; color: var(--docs-muted); margin-top: .2rem; }
+.docs-search-results mark { background: #fff0a8; color: #323526; border-radius: .15rem; }
+#document-search-more { width: 100%; margin-top: .6rem; }
+@media (min-width: 900px) {
+  /* 検索欄が左列へ移動したため、結果も左端から開いて画面外に出さない。 */
+  .docs-search-results { left: 0; right: auto; width: min(520px, calc(100vw - 4rem)); }
+}
+@media (max-width: 899px) {
+  .docs-search { justify-self: stretch; max-width: none; }
+  .docs-search-results { width: 100%; }
+  .docs-search-result-header button { min-height: 44px; }
+}
+
+/* 本文参照の静的リンクプレビュー。通常のリンク自体は変更しない。 */
+.docs-link-preview[hidden], .docs-link-preview [hidden] { display: none !important; }
+.docs-link-preview {
+  position: fixed;
+  z-index: 30;
+  box-sizing: border-box;
+  width: min(27rem, calc(100vw - 24px));
+  max-height: min(50vh, 20rem);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding: .85rem 1rem;
+  background: var(--docs-paper);
+  color: var(--docs-ink);
+  border: 1px solid #b5c3d0;
+  border-radius: .5rem;
+  box-shadow: 0 8px 24px rgba(28, 45, 61, .2);
+  font-family: inherit;
+  font-size: .86rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.docs-link-preview p { margin: 0; color: var(--docs-ink); }
+.docs-link-preview .docs-link-preview-title {
+  font-weight: 600;
+  color: var(--docs-accent);
+  font-size: .95rem;
+}
+.docs-link-preview .docs-link-preview-heading {
+  font-weight: 600;
+  margin-top: .3rem;
+}
+.docs-link-preview .docs-link-preview-excerpt { margin-top: .55rem; }
+.docs-link-preview .docs-link-preview-note {
+  margin-top: .55rem;
+  color: var(--docs-muted);
+  font-size: .8rem;
+}
+.docs-link-preview.docs-link-preview-touch {
+  left: .75rem !important;
+  right: .75rem;
+  top: auto !important;
+  bottom: calc(.75rem + env(safe-area-inset-bottom, 0px));
+  width: auto;
+  max-height: min(55vh, 24rem);
+}
+.docs-link-preview-close, #main_content .docs-link-preview-trigger {
+  font: inherit;
+  box-sizing: border-box;
+  min-height: 44px;
+  min-width: 44px;
+  background: #edf3f7;
+  border: 1px solid #b5c3d0;
+  border-radius: .35rem;
+  color: var(--docs-accent);
+  cursor: pointer;
+}
+.docs-link-preview-close {
+  float: right;
+  padding: .35rem .65rem;
+  margin: 0 0 .35rem .6rem;
+}
+#main_content .docs-link-preview-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  margin: .15rem .25rem;
+  padding: 0 .4rem;
+  font-size: .78rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.docs-link-preview-close:hover, #main_content .docs-link-preview-trigger:hover,
+#main_content .docs-link-preview-trigger[aria-expanded="true"] { background: var(--docs-selected); }
+.docs-link-preview-close:focus-visible, #main_content .docs-link-preview-trigger:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}
+
+/* タッチ端末では読者が希望した場合のみ各参照先に概要ボタンを追加する。 */
+#main_content .docs-link-preview-toggle {
+  display: block;
+  font: inherit;
+  font-size: .85rem;
+  box-sizing: border-box;
+  min-height: 44px;
+  max-width: 100%;
+  padding: .45rem .7rem;
+  margin: 0 0 1rem;
+  background: #edf3f7;
+  border: 1px solid #b5c3d0;
+  border-radius: .35rem;
+  color: var(--docs-accent);
+  cursor: pointer;
+}
+#main_content .docs-link-preview-toggle:hover,
+#main_content .docs-link-preview-toggle[aria-pressed="true"] { background: var(--docs-selected); }
+#main_content .docs-link-preview-toggle:focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}

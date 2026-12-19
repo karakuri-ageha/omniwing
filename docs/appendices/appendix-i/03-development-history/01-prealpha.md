@@ -21,6 +21,6 @@ Alpha開発に先立ち、Muse.AI/Muse-Wonder αによるプレアルファ開�
 
 ---
 
-[前のページ：v1.0.x ～ v1.9.x](../02-release-history/v1.00-v1.09.md)・[バージョン履歴の目次に戻る](../README.md)・[次のページ：I.3.2 Alpha開発履歴](02-alpha.md)
+[前のページ：I.2.1 v1.0.x ～ v1.9.x](../02-release-history/v1.00-v1.09.md)・[バージョン履歴の目次に戻る](../README.md)・[次のページ：I.3.2 Alpha開発履歴](02-alpha.md)
 
 [資料全体の目次に戻る](../../../../README.md)

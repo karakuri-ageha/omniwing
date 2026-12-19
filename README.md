@@ -40,57 +40,58 @@
 
 | 資料 | 概要 |
 | --- | --- |
-| [文書情報](docs/document-information/01-document-info.md) | 資料の基本情報、バージョン、著作権に関する哲学的立場 |
-| [制作者名簿](docs/document-information/02-contributors.md) | 制作者・共同開発者の役割と制作への貢献 |
-| [利用ガイドライン](GUIDELINES.md) | 閲覧・考察・創作に関する利用方針 |
+| [文書情報](docs/document-information/01-document-info.md) | ・資料の基本情報、バージョン<br>・著作権に関する哲学的立場 |
+| [制作者名簿](docs/document-information/02-contributors.md) | ・制作者・共同開発者の役割と制作への貢献 |
+| [利用ガイドライン](GUIDELINES.md) | ・閲覧・考察・創作に関する利用方針 |
+| [技術・通信情報](docs/document-information/03-technical-communication-info.md) | ・使用技術、閲覧システム、外部ライブラリ<br>・通信、データの取り扱い、配信範囲とライセンス |
 
 ### 第I部　基本設定
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 1 | [概要・設計思想](docs/chapters/chapter-01.md) | 作品紹介・設計思想・象徴としての位置づけ |
-| 2 | [名称・種族・起源](docs/chapters/chapter-02.md) | 名称の由来、基本設定、自然発生、種族分類 |
-| 3 | [万世と存在領域](docs/chapters/chapter-03.md) | 現世・幽世、関連領域と生息環境 |
+| 1 | [概要・設計思想](docs/chapters/chapter-01.md) | ・作品紹介・設計思想<br>・象徴としての位置づけ |
+| 2 | [名称・種族・起源](docs/chapters/chapter-02.md) | ・名称の由来、基本設定<br>・自然発生、種族分類 |
+| 3 | [万世と存在領域](docs/chapters/chapter-03.md) | ・現世・幽世<br>・関連領域と生息環境 |
 
 ### 第II部　生物学・生命体系
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 4 | [身体構造・外見・色彩](docs/chapters/chapter-04.md) | 基本形態、体格、固有器官、三本足、身体の可変性 |
-| 5 | [生命情報・生命構造](docs/chapters/chapter-05/README.md) | 渾生液、生紋、記憶と個体の連続性、卵外での完全液化・自己境界、再形成が困難な個体の生活・部分再形成、残留生命情報 |
-| 6 | [生命循環・還卵・再誕生](docs/chapters/chapter-06/README.md) | 万世循環、還卵、解体、液化、再構築、再誕生後に向けた生活準備 |
-| 7 | [成長・寿命・終生](docs/chapters/chapter-07.md) | 成長期間、生命機能の成熟、初回と再誕生後の成長、還卵周期、終生と再誕生の限界 |
-| 8 | [生殖・繁殖](docs/chapters/chapter-08/README.md) | 雌性単性、単為生殖、繁殖能力・周期・産卵不能、産卵・抱卵、双子・三つ子の誕生、孵化前の還卵・休眠、単独・共同育雛、育雛中の還卵、自立前の子の還卵中を含む親の終生と養育の引き継ぎ |
-| 9 | [食性・栄養・代謝](docs/chapters/chapter-09.md) | 万象栄養、摂取・貯蔵・排出、固有鉱物 |
-| 10 | [卵の構造・分類](docs/chapters/chapter-10/README.md) | 卵殻・繭層、生命維持、卵の種類、寸法と色彩傾向、派生形態の重複と移行 |
-| 11 | [営巣・休息・休眠](docs/chapters/chapter-11/README.md) | 巣の種類・構造・形成・自己修復と維持、再利用・共有・転用・機能の重複・長期利用、残留生命情報、休眠と覚醒、育雛中の休眠 |
-| 12 | [領域移動・適応変態](docs/chapters/chapter-12.md) | 界渡、変態形態、卵外での完全液化の利用・長期生活・部分再形成、再誕生時の環境適応 |
-| 13 | [知性・行動・社会性](docs/chapters/chapter-13/README.md) | 学習、性格、行動、同種関係、自立後の親子関係、再誕生後の自立・相互扶助、終生に対する認識と感情、血縁・繁殖に依存しない長期的関係と万世循環を経た交流、意思疎通 |
-| 14 | [生態系・環境との関係](docs/chapters/chapter-14.md) | 環境との相互作用、物質・エネルギー循環、生命活動の痕跡 |
+| 4 | [身体構造・外見・色彩](docs/chapters/chapter-04.md) | ・基本形態、体格<br>・固有器官、三本足<br>・身体の可変性 |
+| 5 | [生命情報・生命構造](docs/chapters/chapter-05/README.md) | ・渾生液、生紋<br>・記憶と個体の連続性<br>・卵外での完全液化・自己境界<br>・再形成が困難な個体の生活・部分再形成<br>・残留生命情報 |
+| 6 | [生命循環・還卵・再誕生](docs/chapters/chapter-06/README.md) | ・万世循環、還卵<br>・解体、液化、再構築<br>・再誕生後に向けた生活準備 |
+| 7 | [成長・寿命・終生](docs/chapters/chapter-07.md) | ・成長期間、生命機能の成熟<br>・初回と再誕生後の成長<br>・還卵周期、終生と再誕生の限界 |
+| 8 | [生殖・繁殖](docs/chapters/chapter-08/README.md) | ・雌性単性、単為生殖<br>・繁殖能力・周期・産卵不能、産卵・抱卵<br>・双子・三つ子の誕生、孵化前の還卵・休眠<br>・単独・共同育雛、育雛中の還卵<br>・自立前の子の還卵中を含む親の終生と養育の引き継ぎ |
+| 9 | [食性・栄養・代謝](docs/chapters/chapter-09.md) | ・万象栄養<br>・摂取・貯蔵・排出<br>・固有鉱物 |
+| 10 | [卵の構造・分類](docs/chapters/chapter-10/README.md) | ・卵殻・繭層、生命維持<br>・卵の種類、寸法と色彩傾向<br>・派生形態の重複と移行 |
+| 11 | [営巣・休息・休眠](docs/chapters/chapter-11/README.md) | ・巣の種類・構造・形成・自己修復と維持<br>・再利用・共有・転用・機能の重複・長期利用<br>・残留生命情報<br>・休眠と覚醒、育雛中の休眠 |
+| 12 | [領域移動・適応変態](docs/chapters/chapter-12.md) | ・界渡、変態形態<br>・卵外での完全液化の利用・長期生活・部分再形成<br>・再誕生時の環境適応 |
+| 13 | [知性・行動・社会性](docs/chapters/chapter-13/README.md) | ・学習、性格、行動、同種関係<br>・自立後の親子関係、再誕生後の自立・相互扶助<br>・終生に対する認識と感情<br>・血縁・繁殖に依存しない長期的関係と万世循環を経た交流<br>・意思疎通 |
+| 14 | [生態系・環境との関係](docs/chapters/chapter-14.md) | ・環境との相互作用<br>・物質・エネルギー循環<br>・生命活動の痕跡 |
 
 ### 第III部　統合
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 15 | [生命体系の統合・総括](docs/chapters/chapter-15.md) | 境界の統合、能力制約、生命体系と資料の取り扱い |
+| 15 | [生命体系の統合・総括](docs/chapters/chapter-15.md) | ・境界の統合、能力制約<br>・生命体系と資料の取り扱い |
 
 ### 第IV部　個体設定
 
 | 章 | タイトル | 概要 |
 | --- | --- | --- |
-| 16 | [万世ノ鳥：宵渡](docs/individuals/01-yoiwatari.md) | 個体情報、成体・幼体の図版、色彩、固有の習性、生息環境 |
-| 17 | [万世ノ鳥：宵凪](docs/individuals/02-yoinagi.md) | 個体情報、成体・幼体の図版、色彩、固有の習性、生息環境 |
+| 16 | [万世ノ鳥：宵渡](docs/individuals/01-yoiwatari.md) | ・個体情報、成体・幼体の図版、色彩<br>・固有の習性、生息環境 |
+| 17 | [万世ノ鳥：宵凪](docs/individuals/02-yoinagi.md) | ・個体情報、成体・幼体の図版、色彩<br>・固有の習性、生息環境 |
 
 ## 付録
 
 | 付録 | タイトル | 概要 |
 | --- | --- | --- |
-| A | [カテゴリ別用語集](docs/appendices/appendix-a/README.md) | 全222語・17カテゴリ・4区分による読みと定義 |
-| B | [数値・定数・可変設定一覧](docs/appendices/appendix-b.md) | 確定した数量と仮設定の目安 |
-| C | [生命活動・生態統合フローチャート](docs/appendices/appendix-c.md) | 生命循環・生態体系・卵の関係図 |
-| D | [能力・条件・制約一覧](docs/appendices/appendix-d.md) | 生命活動の必要条件・限界・終生 |
-| E | [ビジュアル図録](docs/appendices/appendix-e/README.md) | 宵渡・宵凪の正式採用計6図版・参考1点、図版の補足 |
-| F | [設定情報区分・資料の取り扱い](docs/appendices/appendix-f.md) | 世界観内の確実性・制作管理・設計原則 |
-| G | [未解明事項・未設定事項](docs/appendices/appendix-g/README.md) | 世界観内の未知・制作上の余白・図版の掲載範囲 |
-| H | [カテゴリ別FAQ](docs/appendices/appendix-h/README.md) | 全191問・16カテゴリの質問と回答 |
-| I | [バージョン履歴](docs/appendices/appendix-i/README.md) | バージョン管理方針・公開版更新履歴・PreAlpha／Alpha／Beta／Gamma開発履歴 |
+| A | [カテゴリ別用語集](docs/appendices/appendix-a/README.md) | ・全222語・17カテゴリ・4区分による読みと定義 |
+| B | [数値・定数・可変設定一覧](docs/appendices/appendix-b.md) | ・確定した数量と仮設定の目安 |
+| C | [生命活動・生態統合フローチャート](docs/appendices/appendix-c.md) | ・生命循環・生態体系・卵の関係図 |
+| D | [能力・条件・制約一覧](docs/appendices/appendix-d.md) | ・生命活動の必要条件・限界・終生 |
+| E | [ビジュアル図録](docs/appendices/appendix-e/README.md) | ・宵渡・宵凪の正式採用計6図版・参考1点<br>・図版の補足 |
+| F | [設定情報区分・資料の取り扱い](docs/appendices/appendix-f.md) | ・世界観内の確実性<br>・制作管理・設計原則 |
+| G | [未解明事項・未設定事項](docs/appendices/appendix-g/README.md) | ・世界観内の未知・制作上の余白<br>・図版の掲載範囲 |
+| H | [カテゴリ別FAQ](docs/appendices/appendix-h/README.md) | ・全191問・16カテゴリの質問と回答 |
+| I | [バージョン履歴](docs/appendices/appendix-i/README.md) | ・バージョン管理方針・公開版更新履歴<br>・PreAlpha／Alpha／Beta／Gamma開発履歴 |

@@ -3,36 +3,51 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
     <title>{% if page.path == 'GUIDELINES.md' %}利用ガイドライン | {% endif %}{{ site.title | escape }}</title>
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script src="{{ '/assets/js/navigation.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/page-toc.js' | relative_url }}" defer></script>
+    <script type="module" src="{{ '/assets/js/search.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/js/link-preview.js' | relative_url }}"></script>
     {% include head-custom.html %}
   </head>
   <body>
+    <a class="docs-skip-link" href="#main_content">本文へ移動</a>
     <div id="header_wrap" class="outer">
-      <header class="inner">
-        {% if site.github.is_project_page %}
-        <a id="forkme_banner" href="{{ site.github.repository_url }}">View on GitHub</a>
-        {% endif %}
-        <a href="{{ '/' | relative_url }}" class="site-title-link">
-          <h1 id="project_title">{{ site.title | escape }}</h1>
-        </a>
-        <p id="project_tagline">{{ site.description | escape }}</p>
+      <header class="docs-header">
+        <div class="docs-brand">
+          <a href="{{ '/' | relative_url }}" class="site-title-link">
+            <h1 id="project_title">{{ site.title | escape }}</h1>
+          </a>
+          <p id="project_tagline">{{ site.description | escape }}</p>
+        </div>
+        {% include search.html %}
         <nav class="series-nav" aria-label="サイト内ナビゲーション">
           <a href="{{ '/' | relative_url }}">目次</a>
           <a href="{{ '/GUIDELINES.html' | relative_url }}">利用ガイドライン</a>
+          {% if site.github.is_project_page %}
+          <a href="{{ site.github.repository_url }}">GitHub</a>
+          {% endif %}
         </nav>
       </header>
     </div>
     <div id="main_content_wrap" class="outer">
-      <main id="main_content" class="inner">
-        {{ content }}
-      </main>
+      <div class="docs-shell">
+        {% assign document_current = page.url | replace: '/index.html', '/' %}
+        {% include sidebar.html current=document_current %}
+        <main id="main_content" class="docs-content{% if document_current == '/' %} docs-home{% endif %}">
+          {{ content }}
+        </main>
+        <aside id="document-page-toc" class="docs-page-toc" aria-label="このページの目次" hidden>
+          <p class="docs-page-toc-heading">このページの目次</p>
+        </aside>
+      </div>
     </div>
     <div id="footer_wrap" class="outer">
-      <footer class="inner">
+      <footer class="docs-footer">
         <p>{{ site.title | escape }}</p>
         <p><a href="{{ '/' | relative_url }}">目次</a> · <a href="{{ '/GUIDELINES.html' | relative_url }}">利用ガイドライン</a></p>
-        <p>Published with <a href="https://pages.github.com/">GitHub Pages</a></p>
       </footer>
     </div>
   </body>

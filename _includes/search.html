@@ -1,0 +1,19 @@
+<form id="document-search" class="docs-search" role="search" hidden
+      data-index-url="{{ '/assets/data/document-index.json' | relative_url }}"
+      data-site-root="{{ '/' | relative_url }}">
+  <label class="docs-visually-hidden" for="document-search-input">資料全体を検索</label>
+  <div class="docs-search-field">
+    <input id="document-search-input" type="search" placeholder="資料内を検索…" autocomplete="off"
+           maxlength="160" aria-controls="document-search-results">
+    <button type="submit" aria-controls="document-search-results" aria-expanded="false">検索</button>
+  </div>
+  <p id="document-search-announcement" class="docs-visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  <div id="document-search-results" class="docs-search-results" hidden>
+    <div class="docs-search-result-header">
+      <p id="document-search-status"></p>
+      <button type="button" id="document-search-close" aria-label="検索結果を閉じる">閉じる</button>
+    </div>
+    <ol id="document-search-list"></ol>
+    <button type="button" id="document-search-more" hidden>さらに表示</button>
+  </div>
+</form>

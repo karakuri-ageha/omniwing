@@ -1,0 +1,9 @@
+<aside class="docs-sidebar" aria-label="メニュー">
+  <p class="docs-sidebar-heading">メニュー</p>
+  <details id="document-sidebar" class="docs-sidebar-panel" open>
+    <summary class="docs-sidebar-toggle">メニュー</summary>
+    <nav id="document-navigation" aria-label="部・章・分冊・付録">
+      {% include navigation-tree.html nodes=site.data.navigation current=include.current %}
+    </nav>
+  </details>
+</aside>

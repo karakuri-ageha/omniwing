@@ -1,0 +1,14 @@
+<ul class="docs-nav-list">
+  {% for item in include.nodes %}
+    <li>
+      {% if item.children %}
+        <details class="docs-nav-group"{% if item.members contains include.current %} open{% endif %}>
+          <summary>{{ item.title | escape }}</summary>
+          {% include navigation-tree.html nodes=item.children current=include.current %}
+        </details>
+      {% else %}
+        <a class="docs-nav-link" href="{{ item.url | relative_url }}"{% if item.url == include.current %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+      {% endif %}
+    </li>
+  {% endfor %}
+</ul>
